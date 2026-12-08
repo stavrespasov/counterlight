@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "adaptive-gap",
+  "width": 7,
+  "worlds": [
+    {
+      "id": "r0",
+      "classId": "rule-0",
+      "rule": 0,
+      "initial": "0000000"
+    },
+    {
+      "id": "r64",
+      "classId": "rule-64",
+      "rule": 64,
+      "initial": "0000000"
+    },
+    {
+      "id": "r128",
+      "classId": "rule-128",
+      "rule": 128,
+      "initial": "0000000"
+    },
+    {
+      "id": "r136",
+      "classId": "rule-136",
+      "rule": 136,
+      "initial": "0000000"
+    }
+  ],
+  "probes": [
+    {
+      "id": "pattern-111",
+      "edits": [
+        {
+          "cell": 2,
+          "value": 1
+        },
+        {
+          "cell": 3,
+          "value": 1
+        },
+        {
+          "cell": 4,
+          "value": 1
+        }
+      ],
+      "tick": 1,
+      "cell": 3,
+      "cost": 1
+    },
+    {
+      "id": "pattern-110",
+      "edits": [
+        {
+          "cell": 2,
+          "value": 1
+        },
+        {
+          "cell": 3,
+          "value": 1
+        },
+        {
+          "cell": 4,
+          "value": 0
+        }
+      ],
+      "tick": 1,
+      "cell": 3,
+      "cost": 1
+    },
+    {
+      "id": "pattern-011",
+      "edits": [
+        {
+          "cell": 2,
+          "value": 0
+        },
+        {
+          "cell": 3,
+          "value": 1
+        },
+        {
+          "cell": 4,
+          "value": 1
+        }
+      ],
+      "tick": 1,
+      "cell": 3,
+      "cost": 1
+    }
+  ],
+  "observations": []
+}

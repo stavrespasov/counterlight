@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "weighted-multitick",
+  "width": 7,
+  "worlds": [
+    {
+      "id": "h00",
+      "classId": "rule-18",
+      "rule": 18,
+      "initial": "0000111"
+    },
+    {
+      "id": "h01",
+      "classId": "rule-18",
+      "rule": 18,
+      "initial": "0001000"
+    },
+    {
+      "id": "h02",
+      "classId": "rule-30",
+      "rule": 30,
+      "initial": "0110000"
+    },
+    {
+      "id": "h03",
+      "classId": "rule-30",
+      "rule": 30,
+      "initial": "1111101"
+    },
+    {
+      "id": "h04",
+      "classId": "rule-45",
+      "rule": 45,
+      "initial": "1100000"
+    },
+    {
+      "id": "h05",
+      "classId": "rule-45",
+      "rule": 45,
+      "initial": "0010011"
+    },
+    {
+      "id": "h06",
+      "classId": "rule-54",
+      "rule": 54,
+      "initial": "0001001"
+    },
+    {
+      "id": "h07",
+      "classId": "rule-54",
+      "rule": 54,
+      "initial": "1110001"
+    }
+  ],
+  "probes": [
+    {
+      "id": "q00",
+      "edits": [],
+      "tick": 1,
+      "cell": 4,
+      "cost": 1
+    },
+    {
+      "id": "q01",
+      "edits": [
+        {
+          "cell": 4,
+          "value": 0
+        }
+      ],
+      "tick": 2,
+      "cell": 4,
+      "cost": 3
+    },
+    {
+      "id": "q02",
+      "edits": [
+        {
+          "cell": 5,
+          "value": 1
+        },
+        {
+          "cell": 6,
+          "value": 0
+        }
+      ],
+      "tick": 3,
+      "cell": 1,
+      "cost": 5
+    },
+    {
+      "id": "q03",
+      "edits": [
+        {
+          "cell": 0,
+          "value": 1
+        },
+        {
+          "cell": 2,
+          "value": 1
+        },
+        {
+          "cell": 6,
+          "value": 0
+        }
+      ],
+      "tick": 1,
+      "cell": 1,
+      "cost": 4
+    },
+    {
+      "id": "q04",
+      "edits": [],
+      "tick": 2,
+      "cell": 4,
+      "cost": 2
+    },
+    {
+      "id": "q05",
+      "edits": [
+        {
+          "cell": 6,
+          "value": 1
+        }
+      ],
+      "tick": 3,
+      "cell": 0,
+      "cost": 4
+    },
+    {
+      "id": "q06",
+      "edits": [
+        {
+          "cell": 0,
+          "value": 1
+        },
+        {
+          "cell": 3,
+          "value": 0
+        }
+      ],
+      "tick": 1,
+      "cell": 6,
+      "cost": 3
+    },
+    {
+      "id": "q07",
+      "edits": [
+        {
+          "cell": 2,
+          "value": 0
+        },
+        {
+          "cell": 4,
+          "value": 0
+        },
+        {
+          "cell": 5,
+          "value": 0
+        }
+      ],
+      "tick": 2,
+      "cell": 1,
+      "cost": 5
+    },
+    {
+      "id": "q08",
+      "edits": [],
+      "tick": 3,
+      "cell": 5,
+      "cost": 3
+    }
+  ],
+  "observations": []
+}
