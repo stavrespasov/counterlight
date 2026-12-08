@@ -1,3 +1,11 @@
 bin/
 obj/
 __pycache__/
+artifacts/
+node_modules/
+web/dist/
+web/public/runtime/_framework/
+web/playwright-report/
+web/test-results/
+web/public/build-info.json
+web/public/notices/
