@@ -32,12 +32,25 @@ internal static class Simulation
         return (int)((row >> probe.Cell) & 1UL);
     }
 
-    internal static int ObserveScalar(World world, Probe probe, int width)
+    internal static int ObserveScalar(World world, Probe probe, int width) =>
+        RunScalar(world, probe, width, null);
+
+    internal static string[] Trace(World world, Probe probe, int width)
+    {
+        var rows = new string[probe.Tick + 1];
+        RunScalar(world, probe, width, rows);
+        return rows;
+    }
+
+    private static int RunScalar(World world, Probe probe, int width, string[]? rows)
     {
         var row = world.Initial.Select(bit => bit - '0').ToArray();
         var next = new int[width];
         foreach (var edit in probe.Edits)
             row[edit.Cell] = edit.Value;
+
+        if (rows is not null)
+            rows[0] = AsTape(row);
 
         for (var tick = 0; tick < probe.Tick; tick++)
         {
@@ -48,8 +61,19 @@ internal static class Simulation
                 next[cell] = (world.Rule >> neighborhood) & 1;
             }
             (row, next) = (next, row);
+            if (rows is not null)
+                rows[tick + 1] = AsTape(row);
         }
 
         return row[probe.Cell];
+    }
+
+    private static string AsTape(int[] row)
+    {
+        return string.Create(row.Length, row, (chars, bits) =>
+        {
+            for (var index = 0; index < bits.Length; index++)
+                chars[index] = (char)('0' + bits[index]);
+        });
     }
 }

@@ -3,4 +3,7 @@
     <Project Path="src/Counterlight.Core/Counterlight.Core.csproj" />
     <Project Path="src/Counterlight.Cli/Counterlight.Cli.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Counterlight.Tests/Counterlight.Tests.csproj" />
+  </Folder>
 </Solution>

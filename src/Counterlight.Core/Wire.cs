@@ -1,11 +1,21 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace Counterlight.Core;
 
+internal sealed record Request(int SchemaVersion, string RequestId, string Op, JsonElement Payload);
+internal sealed record SolvePayload(JsonElement Scenario, JsonElement Limits = default);
+internal sealed record VerifyPayload(JsonElement Scenario, JsonElement Claimed, JsonElement Limits = default);
+internal sealed record SimulatePayload(JsonElement Scenario, string WorldId, string ProbeId);
+internal sealed record VerifyResult(string ScenarioDigest, string Verdict, VerifiedObjectives Objectives, VerifyIssue[] Issues);
+internal sealed record VerifiedObjectives(string Adaptive, string StaticPanel);
+internal sealed record VerifyIssue(string Path, string Message);
+internal sealed record SimulateResult(string ScenarioDigest, string WorldId, string ProbeId, int Outcome, string[] Rows);
+
 internal sealed record Response(int SchemaVersion, string RequestId, bool Ok)
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public SolveResult? Result { get; init; }
+    public JsonElement? Result { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public WireError? Error { get; init; }
@@ -62,6 +72,15 @@ internal sealed record Baselines(int? AdaptiveCost, int? StaticCost);
 internal sealed record Stats(int Predictions, int AdaptiveStates, int StaticNodes, int CertificateBytes);
 
 [JsonSerializable(typeof(Scenario))]
+[JsonSerializable(typeof(Request))]
+[JsonSerializable(typeof(JsonElement))]
+[JsonSerializable(typeof(SolvePayload))]
+[JsonSerializable(typeof(VerifyPayload))]
+[JsonSerializable(typeof(SimulatePayload))]
+[JsonSerializable(typeof(SolveLimits))]
+[JsonSerializable(typeof(SolveResult))]
+[JsonSerializable(typeof(VerifyResult))]
+[JsonSerializable(typeof(SimulateResult))]
 [JsonSerializable(typeof(Response))]
 [JsonSerializable(typeof(Certificate))]
 internal sealed partial class WireJson : JsonSerializerContext;

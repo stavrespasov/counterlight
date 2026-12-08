@@ -15,25 +15,9 @@ public readonly record struct SolveLimits(int AdaptiveStates, int StaticNodes, i
     }
 }
 
-public static class SolveRequest
+internal static class Solver
 {
-    public const int MaxInputBytes = 1_048_576;
-    private const string RequestId = "cli-solve";
-
-    public static string Run(ReadOnlySpan<byte> scenarioJson, SolveLimits limits, CancellationToken token)
-    {
-        limits.Validate();
-        var scenario = ScenarioInput.Read(scenarioJson);
-        var result = Solve(scenario, limits, token);
-        token.ThrowIfCancellationRequested();
-        return JsonSerializer.Serialize(new Response(1, RequestId, true) { Result = result }, ScenarioInput.Json.Response);
-    }
-
-    public static string Error(string code, string path, string message) =>
-        JsonSerializer.Serialize(new Response(1, RequestId, false) { Error = new(code, path, message) },
-            ScenarioInput.Json.Response);
-
-    private static SolveResult Solve(Scenario scenario, SolveLimits limits, CancellationToken token)
+    internal static SolveResult Solve(Scenario scenario, SolveLimits limits, CancellationToken token)
     {
         var prediction = new Prediction(scenario, Simulation.ObservePacked, token);
         var scalar = new Prediction(scenario, Simulation.ObserveScalar, token);

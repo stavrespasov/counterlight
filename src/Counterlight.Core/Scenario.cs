@@ -32,7 +32,7 @@ internal static class ScenarioInput
 
     internal static Scenario Read(ReadOnlySpan<byte> utf8)
     {
-        if (utf8.Length > SolveRequest.MaxInputBytes)
+        if (utf8.Length > EngineProtocol.ScenarioBytes)
             throw new InputError("INPUT_TOO_LARGE", "", "Scenario exceeds 1 MiB.");
 
         Scenario scenario;
@@ -119,7 +119,7 @@ internal static class ScenarioInput
     internal static string Digest(Scenario scenario) =>
         Convert.ToHexStringLower(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(scenario, Json.Scenario)));
 
-    private static bool IsId(string? value) =>
+    internal static bool IsId(string? value) =>
         value is { Length: > 0 and <= 48 } && char.IsAsciiLetterOrDigit(value[0]) &&
         value.All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-');
 
