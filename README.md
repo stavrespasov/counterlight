@@ -17,17 +17,44 @@ Counterlight studies tiny simulated worlds that evolve by different rules. Given
 
 These are exact worst-case costs for the specified examples, checked by exhaustive enumeration in the local Python reference. They aren’t performance benchmarks or claims about all simulations.
 
+## Use the lab
+
+**Switchboard** compares an adaptive policy costing 2 with a fixed panel costing
+3. Replay each branch and inspect its probes. **Blind Fringe** shows two
+differently labelled worlds with identical signatures. Raise the edit cap from
+two to three to expose the distinguishing response.
+
+The browser runs the same C# engine as the CLI in a dedicated WebAssembly
+worker. Create or import a scenario, inspect real traces, and export a scenario
+or locally verified report. The lab works from same-origin static files and
+keeps scenarios on the device.
+
 ## Run the native CLI
 
-Use the .NET 10 SDK pinned in `global.json`. Python 3.11 or later runs the independent fixture comparison.
+Use the .NET SDK pinned in `global.json`. Python 3.11 or later runs the independent
+fixture comparison.
 
 ```sh
 dotnet restore Counterlight.slnx --locked-mode -m:1
 dotnet build Counterlight.slnx -c Release --no-restore -m:1
-dotnet run --project src/Counterlight.Cli -c Release --no-build -- solve fixtures/adaptive-gap.json
+dotnet test Counterlight.slnx -c Release --no-build -m:1
 python3 tests/check_cli.py
+
+dotnet run --project src/Counterlight.Cli -c Release --no-build -- solve fixtures/adaptive-gap.json > report.json
+dotnet run --project src/Counterlight.Cli -c Release --no-build -- verify fixtures/adaptive-gap.json report.json
+dotnet run --project src/Counterlight.Cli -c Release --no-build -- simulate fixtures/adaptive-gap.json r0 pattern-111
 ```
 
-The CLI accepts a schema-version 1 scenario JSON file. It reports the adaptive minimax cost under `result.adaptive` and the minimum fixed-panel cost under `result.staticPanel`. A verified optimum has equal lower and upper bounds. Indistinguishable classes produce a witness when it fits the certificate limit. If a search or verification limit is reached, read the reported bounds and reason.
+The versioned JSON result reports adaptive minimax cost under
+`result.adaptive` and fixed total cost under `result.staticPanel`. A verified
+optimum has equal lower and upper bounds. An impossible result includes a
+cross-class witness. A bounded result includes the available guarantees and
+the reason the search or certificate check ended.
 
-This milestone ships the native `solve` command and a process-level comparison against the bundled Python oracle. It covers the seven bundled fixtures, including weighted multi-tick probes and latent initial states.
+## Build and verify the browser release
+
+Follow [the release procedure](docs/release.md) to assemble and serve the
+static files, test the worker against the CLI, and package the native release.
+The [v1 data contract](docs/data-contracts.md) defines scenarios and reports.
+See [security](SECURITY.md) for the application boundaries and
+[the engineering log](docs/engineering-log.md) for regressions and reproduction.

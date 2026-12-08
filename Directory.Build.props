@@ -7,4 +7,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(CounterlightNativePackage)' == 'true'">
+    <NuGetLockFilePath>$(MSBuildProjectDirectory)/obj/packages.native.$(RuntimeIdentifier).lock.json</NuGetLockFilePath>
+  </PropertyGroup>
 </Project>

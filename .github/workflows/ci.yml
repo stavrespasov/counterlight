@@ -1,0 +1,81 @@
+name: Verify Counterlight
+
+on:
+  push:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, rid: linux-x64}
+          - {os: windows-latest, rid: win-x64}
+          - {os: macos-15, rid: osx-arm64}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: dotnet restore Counterlight.slnx --locked-mode -m:1
+      - run: dotnet build Counterlight.slnx -c Release --no-restore -m:1
+      - run: dotnet test Counterlight.slnx -c Release --no-build -m:1
+      - run: python research/check_fixtures.py
+      - run: python tests/check_cli.py
+      - name: Package native app
+        run: dotnet publish src/Counterlight.Cli -c Release -r ${{ matrix.rid }} --self-contained true -o artifacts/native -p:CounterlightNativePackage=true -m:1
+      - name: Run packaged app
+        run: python scripts/smoke-native.py artifacts/native
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: counterlight-${{ matrix.rid }}
+          path: artifacts/native/
+          if-no-files-found: error
+
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: dotnet restore Counterlight.slnx --locked-mode -m:1
+      - run: dotnet build Counterlight.slnx -c Release --no-restore -m:1
+      - run: dotnet workload install wasm-tools wasm-experimental --skip-manifest-update
+      - run: dotnet workload list
+      - run: dotnet restore src/Counterlight.Browser --locked-mode -m:1
+      - run: npm ci --prefix web
+      - run: node scripts/build-web.mjs
+      - run: npm --prefix web run build
+      - run: npm --prefix web exec -- playwright install --with-deps chromium firefox webkit
+      - run: npm --prefix web run test:e2e
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: counterlight-web
+          path: web/dist/
+          if-no-files-found: error
