@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Counterlight.Core/Counterlight.Core.csproj" />
+    <Project Path="src/Counterlight.Cli/Counterlight.Cli.csproj" />
+  </Folder>
+</Solution>

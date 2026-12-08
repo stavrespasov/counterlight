@@ -17,6 +17,17 @@ Counterlight studies tiny simulated worlds that evolve by different rules. Given
 
 These are exact worst-case costs for the specified examples, checked by exhaustive enumeration in the local Python reference. They aren’t performance benchmarks or claims about all simulations.
 
-## Project status
+## Run the native CLI
 
-The local reference has been checked against seven fixtures. The reference code and fixtures aren’t published in this repository yet. The next milestone is a C#/.NET CLI that reproduces those results from JSON inputs and checks its answers against the independent reference. The interactive browser lab comes after the CLI can do that reliably.
+Use the .NET 10 SDK pinned in `global.json`. Python 3.11 or later runs the independent fixture comparison.
+
+```sh
+dotnet restore Counterlight.slnx --locked-mode -m:1
+dotnet build Counterlight.slnx -c Release --no-restore -m:1
+dotnet run --project src/Counterlight.Cli -c Release --no-build -- solve fixtures/adaptive-gap.json
+python3 tests/check_cli.py
+```
+
+The CLI accepts a schema-version 1 scenario JSON file. It reports the adaptive minimax cost under `result.adaptive` and the minimum fixed-panel cost under `result.staticPanel`. A verified optimum has equal lower and upper bounds. Indistinguishable classes produce a witness when it fits the certificate limit. If a search or verification limit is reached, read the reported bounds and reason.
+
+This milestone ships the native `solve` command and a process-level comparison against the bundled Python oracle. It covers the seven bundled fixtures, including weighted multi-tick probes and latent initial states.
