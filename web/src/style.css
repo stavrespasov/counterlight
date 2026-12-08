@@ -44,6 +44,10 @@ button, .button { display: inline-flex; align-items: center; justify-content: ce
 .button { text-decoration: none; }
 button:hover:not(:disabled), .button:hover { border-color: var(--read); color: var(--read); }
 button:disabled, select:disabled { opacity: .48; cursor: default; }
+.arrow-diagonal { display: inline-block; vertical-align: .04em; width: .68em; height: .68em; position: relative; }
+.arrow-diagonal::before { content: ''; position: absolute; inset: 0 0 auto auto; width: .47em; height: .47em; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
+.arrow-diagonal::after { content: ''; position: absolute; width: 1.5px; height: .84em; top: -.1em; left: .28em; transform: rotate(45deg); background: currentColor; }
+.run-mark { height: .7em; width: .64em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .primary, .primary:hover:not(:disabled), .primary.button:hover { color: var(--canvas); background: var(--read); border-color: var(--read); }
 .primary:hover:not(:disabled), .primary.button:hover { background: #a0f4f2; }
 input, textarea { min-width: 0; border: 1px solid var(--edge); border-radius: 3px; padding: 7px 8px; background: var(--canvas); color: var(--text); }
@@ -170,12 +174,12 @@ summary:hover { color: var(--read); }
 .stage-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: .72rem/1.4 var(--mono); color: var(--muted); padding-block: 8px; border-top: 1px solid var(--marking); }
 .stage-legend span:first-child { color: var(--edit); }
 .stage-legend span:nth-child(2) { color: var(--read); }
-.trace-grid { display: grid; gap: 8px; }
+.trace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 286px), 1fr)); gap: 8px; }
 .trace-plate { border: 1px solid var(--marking); min-width: 0; background: var(--canvas); }
 .trace-plate h3 { display: flex; justify-content: space-between; gap: 8px; padding: 8px; font: 600 .78rem var(--mono); }
 .read-value { color: var(--read); }
 .trace-detail { padding: 6px 8px; }
-.lattice table { width: max-content; min-width: initial; border-collapse: separate; border-spacing: 4px 3px; }
+.lattice table { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 4px 3px; }
 .lattice th, .lattice td { padding: 0; border: none; text-align: center; }
 .lattice th:first-child { min-width: 38px; text-align: left; }
 .lattice td > span { height: 22px; width: 22px; font: .7rem var(--mono); }

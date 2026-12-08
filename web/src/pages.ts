@@ -9,7 +9,7 @@ export function landing(main: HTMLElement) {
         <h1 id="headline">Find the experiment that tells two worlds apart.</h1>
         <p class="hero-lead">Choose what to change and where to measure. Counterlight calculates the cheapest way to tell which rule you’re observing.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#/lab?fixture=${defaultFixture}">Run the 2-vs-3 experiment <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="#/lab?fixture=${defaultFixture}">Run the 2-vs-3 experiment <span aria-hidden="true" class="arrow-diagonal"></span></a>
           <a class="button" href="#/lab?fixture=${blindFixture}">Inspect an impossible case</a>
         </div>
       </div>
@@ -27,7 +27,7 @@ export function landing(main: HTMLElement) {
       <article><span aria-hidden="true" class="feature-mark">▦</span><h2>Fixed panel</h2><p>Pick every probe up front. Cover each pair of worlds from different classes.</p></article>
       <article><span aria-hidden="true" class="feature-mark">◎</span><h2>Indistinguishable worlds</h2><p>Inspect a pair that gives the same answer to every probe in the catalogue.</p></article>
     </section>
-    <div class="landing-foot wrap"><p>The lab runs on this device. You can export your scenario and its evidence.</p><a href="#/methods">Read the methods <span aria-hidden="true">↗</span></a></div>`;
+    <div class="landing-foot wrap"><p>The lab runs on this device. You can export your scenario and its evidence.</p><a href="#/methods">Read the methods <span aria-hidden="true" class="arrow-diagonal"></span></a></div>`;
 
   const illustration = [
     ['00101101000', '01011110100', '11010001110', '10001011001', '01010101110'],

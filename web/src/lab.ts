@@ -44,7 +44,7 @@ export function lab(main: HTMLElement, requested: string | null, retained?: Stat
     <div class="lab wrap">
       <div class="lab-heading">
         <div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> WORKBENCH</p><h1>Experiment lab</h1></div>
-        <a href="#/methods?at=objectives" class="method-link">How costs are computed <span aria-hidden="true">↗</span></a>
+        <a href="#/methods?at=objectives" class="method-link">How costs are computed <span aria-hidden="true" class="arrow-diagonal"></span></a>
       </div>
       <div class="toolbar">
         <div class="toolbar-start"><label>Scenario <span id="fixture-slot"></span></label>
@@ -52,7 +52,7 @@ export function lab(main: HTMLElement, requested: string | null, retained?: Stat
           <input type="file" id="scenario-file" accept=".json,application/json" hidden>
           <button type="button" id="undo">Undo</button><button type="button" id="reset">Reset</button>
         </div>
-        <div class="toolbar-end"><button type="button" id="run" class="primary">Run analysis <span aria-hidden="true">▶</span></button>
+        <div class="toolbar-end"><button type="button" id="run" class="primary">Run analysis <span aria-hidden="true" class="run-mark"></span></button>
           <button type="button" id="cancel" hidden>Cancel</button></div>
       </div>
       <div id="confirm-replace" class="confirmation" hidden></div>
@@ -382,6 +382,18 @@ export function lab(main: HTMLElement, requested: string | null, retained?: Stat
       }, notify) : undefined;
       const witness = report.adaptive.certificate;
       if (witness?.kind === 'witness') [worldId, compareId] = witness.worldIds;
+      else if (!traceKey && report.adaptive.plan) {
+        const { root, nodes } = report.adaptive.plan;
+        const split = nodes.find(node => node.mask === root);
+        if (split && 'probeId' in split) {
+          const worlds = [...scenario.worlds].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+          const firstWorld = (mask: string) => worlds.find((_, index) =>
+            (BigInt(`0x${mask}`) & (1n << BigInt(index))) !== 0n)?.id;
+          probeId = split.probeId;
+          worldId = firstWorld(split.zero) ?? worldId;
+          compareId = firstWorld(split.one) ?? compareId;
+        }
+      }
       drawTraceControls();
       drawReport();
       matrixControls();
